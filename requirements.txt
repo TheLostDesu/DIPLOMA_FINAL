@@ -1,0 +1,13 @@
+# Pinned to match the version used to train the saved models in models/.
+# Loading models pickled with a different sklearn version raises InconsistentVersionWarning.
+scikit-learn>=1.7.2,<2
+numpy>=1.26,<3
+pandas>=2.0,<3
+joblib>=1.3
+PyYAML>=6.0
+
+# Heavy model (FlowTransformerNet). CPU build is sufficient.
+torch>=2.2
+
+# Optional: scapy is only needed for --mode pcap / --mode live.
+# scapy>=2.5

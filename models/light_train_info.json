@@ -1,0 +1,26 @@
+{
+  "train_time_sec": 0.81,
+  "mean_latency_ms": 31.244,
+  "p95_latency_ms": 32.117,
+  "p99_latency_ms": 33.292,
+  "n_samples": 14833,
+  "feature_importance": {
+    "direction_ratio": 0.208820510999308,
+    "dst_port_category": 0.13425654768755332,
+    "bytes": 0.09152135510761898,
+    "payload_entropy": 0.08668190869935982,
+    "max_pkt_size": 0.07714796253861626,
+    "mean_pkt_size": 0.07588122617065764,
+    "is_tls": 0.0732837801662292,
+    "min_pkt_size": 0.0709633201312935,
+    "std_pkt_size": 0.04625331724159178,
+    "packets": 0.028136427090622803,
+    "mean_iat": 0.026275896249472734,
+    "std_iat": 0.026097921394425305,
+    "duration": 0.02118837286307183,
+    "small_pkt_ratio": 0.014934566239683558,
+    "pkt_rate": 0.008521208766993632,
+    "bytes_per_second": 0.006598121729223352,
+    "is_dns": 0.003437556924278301
+  }
+}

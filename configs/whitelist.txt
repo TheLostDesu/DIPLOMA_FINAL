@@ -1,0 +1,69 @@
+# CredsGuard Whitelist
+# По строке на запись. Формат:
+#   192.168.1.0/24    — CIDR подсеть
+#   10.0.0.5          — конкретный IP
+#   google.com        — домен (включая субдомены)
+
+# === Корпоративная инфраструктура (НАСТРОЙ ПОД СЕБЯ) ===
+# 10.0.0.0/8
+# 172.16.0.0/12
+# 192.168.0.0/16
+
+# === DNS ===
+8.8.8.8
+8.8.4.4
+1.1.1.1
+1.0.0.1
+
+# === Microsoft ===
+microsoft.com
+office.com
+office365.com
+live.com
+azure.com
+windows.net
+microsoftonline.com
+teams.microsoft.com
+sharepoint.com
+outlook.com
+msauth.net
+msftauth.net
+
+# === Google ===
+google.com
+googleapis.com
+gstatic.com
+gmail.com
+youtube.com
+googlevideo.com
+googleusercontent.com
+
+# === AWS ===
+amazonaws.com
+cloudfront.net
+
+# === Slack ===
+slack.com
+slack-edge.com
+
+# === Zoom ===
+zoom.us
+
+# === CDN ===
+cloudflare.com
+akamaized.net
+akamai.net
+fastly.net
+
+# === Dev tools ===
+github.com
+gitlab.com
+stackoverflow.com
+npmjs.org
+pypi.org
+
+# === Other ===
+apple.com
+icloud.com
+linkedin.com
+wikipedia.org

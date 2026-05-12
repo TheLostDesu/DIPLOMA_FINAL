@@ -1,0 +1,90 @@
+# ============================================================
+# CredsGuard Configuration
+# ============================================================
+
+# --- Feature extraction ---
+features:
+  # Core flow features
+  core:
+    - duration
+    - packets
+    - bytes
+    - mean_pkt_size
+    - max_pkt_size
+    - min_pkt_size
+    - mean_iat
+
+  # Extended features (auto-computed)
+  extended:
+    - std_pkt_size        # стандартное отклонение размера пакетов
+    - std_iat             # стандартное отклонение inter-arrival time
+    - bytes_per_second    # скорость передачи
+    - pkt_rate            # пакетов в секунду
+    - payload_entropy     # энтропия payload (детект шифрования/кодирования)
+    - is_dns              # флаг DNS трафика
+    - is_tls              # флаг TLS трафика
+    - dst_port_category   # категория destination порта (well-known / ephemeral / suspicious)
+    - direction_ratio     # соотношение исходящих к входящим пакетам
+    - small_pkt_ratio     # доля маленьких пакетов (<100 байт) — характерно для C2/туннелей
+
+# --- Flow aggregation ---
+flow:
+  timeout_seconds: 120       # таймаут неактивного flow
+  max_duration_seconds: 600  # принудительное завершение flow
+  bpf_filter: "ip"           # BPF фильтр для захвата
+
+# --- Light model ---
+light_model:
+  type: "random_forest"
+  path: "models/light_model.joblib"
+  scaler_path: "models/light_scaler.joblib"
+  threshold: 0.35            # порог подозрительности (ниже = больше recall)
+  max_latency_ms: 50
+  params:
+    n_estimators: 200
+    max_depth: 12
+    min_samples_leaf: 5
+    n_jobs: -1
+
+# --- Heavy model (transformer) ---
+heavy_model:
+  type: "flow_transformer"
+  path: "models/heavy_model.pt"
+  scaler_path: "models/heavy_scaler.joblib"
+  threshold: 0.5
+  params:
+    input_dim: 17            # количество фичей
+    d_model: 64
+    nhead: 4
+    num_layers: 2
+    dim_feedforward: 128
+    dropout: 0.1
+    learning_rate: 0.001
+    batch_size: 256
+    epochs: 50
+    patience: 7              # early stopping
+
+# --- Alert / Logging ---
+alerts:
+  log_file: "logs/alerts.jsonl"
+  log_level: "INFO"
+  soc_webhook: null          # URL для отправки в SOC (null = только логи)
+  alert_fields:
+    - timestamp
+    - src_ip
+    - dst_ip
+    - src_port
+    - dst_port
+    - protocol
+    - light_score
+    - heavy_score
+    - verdict
+    - features
+
+# --- Dataset ---
+dataset:
+  synthetic_path: "data/synthetic_dataset.csv"
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  random_seed: 42

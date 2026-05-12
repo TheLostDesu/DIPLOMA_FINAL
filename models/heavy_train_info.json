@@ -1,0 +1,8 @@
+{
+  "epochs_trained": 13,
+  "final_train_loss": 0.0313,
+  "best_val_loss": 0.0248,
+  "mean_latency_ms": 0.671,
+  "p95_latency_ms": 1.001,
+  "n_parameters": 71233
+}
